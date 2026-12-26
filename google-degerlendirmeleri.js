@@ -1,4 +1,4 @@
-/* PN | Google Değerlendirmeleri v1.2 (10 Kas 2026: site yorumlarının altına, sayfalamadan sonra) · kaynak ~/pestil-net/gtm/10-google-yorumlari.html · yalnız /pages/gercek-musteri-yorumlari */
+/* PN | Google Değerlendirmeleri v2 (26 Ara 2026: en yeni yorum başta, site yorumlarının üstünde; veri her sabah ~06:11 Google'dan yenilenir. v1.2 10 Kas: sayfalamadan sonra) · kaynak ~/pestil-net/gtm/10-google-yorumlari.html · yalnız /pages/gercek-musteri-yorumlari */
 /* GTM etiket 246 (PN | Google Değerlendirmeleri (yorumlar sayfası)) - dis dosya. Tetikleyiciler GTM'de kalir. */
 (function (w, d) {
   var CFG = {
@@ -8,20 +8,20 @@
     PLACE_ID: 'ChIJjwS7DcjSekARCat9eaI_Hy0',
     MIN_STARS: 4,
     MIN_LEN: 20,
-    MAX: 12,
-    ONCE: /pestil|köme|kome|sucuk|lezzet|tadı|tadi|taze|sipariş|siparis|kargo|ürün|urun|paket|kutu|hediye/i,
+    MAX: 15,
     FOTO: true,
     MAX_AGE: 72 * 3600 * 1000,
     TITLE: 'Google Değerlendirmelerimiz',
-    DESC: 'Şiran\'daki mağazamıza uğrayan ve sipariş veren misafirlerimizden.',
+    DESC: 'Şiran\'daki mağazamıza uğrayan ve sipariş veren misafirlerimizden, en yeniden eskiye.',
     CACHE_KEY: 'pn_gy_v1'
   };
   if (!CFG.PATH_RX.test(location.pathname)) return;
   var ID = 'pn-gy', TUM = 'https://search.google.com/local/reviews?placeid=' + CFG.PLACE_ID;
 
   var S = w.__pnGy;
+  if (S && S.v !== 2) { if (S.mo) S.mo.disconnect(); if (S.el) S.el.remove(); var eski = d.getElementById(ID + '-css'); if (eski) eski.remove(); S = null; }
   if (!S) {
-    S = w.__pnGy = {};
+    S = w.__pnGy = { v: 2 };
     var css = d.createElement('style');
     css.id = ID + '-css';
     css.textContent = [
@@ -124,7 +124,7 @@
     }
     v.reviews.forEach(function (r) { if (r && typeof r.text === 'string') r.text = r.text.replace(/<br\s*\/?>/gi, '\n').replace(/\n{3,}/g, '\n\n'); });
     var rs = v.reviews.filter(function (r) { return r && r.stars >= CFG.MIN_STARS && typeof r.text === 'string' && r.text.trim().length >= CFG.MIN_LEN && !/[\u0370-\u03ff\u0400-\u04ff\u0590-\u06ff]/.test(r.text) && typeof r.name === 'string'; })
-      .sort(function (a, b) { return (CFG.ONCE.test(b.text) - CFG.ONCE.test(a.text)) || (Date.parse(b.date) - Date.parse(a.date)); }).slice(0, CFG.MAX);
+      .sort(function (a, b) { return Date.parse(b.date) - Date.parse(a.date); }).slice(0, CFG.MAX);
     if (!rs.length) throw new Error('yorum yok');
     var fr = d.createDocumentFragment();
     rs.forEach(function (r, i) {
@@ -167,7 +167,7 @@
       y.textContent = yildiz(v.averageRating); y.setAttribute('aria-label', v.averageRating + ' / 5 yıldız'); y.hidden = false;
       $('[data-s]').textContent = Number(v.totalReviewCount).toLocaleString('tr-TR') + ' değerlendirme';
     }
-    $('[data-n]').textContent = 'Google işletme değerlendirmeleri · Son güncelleme: ' +
+    $('[data-n]').textContent = '4 ve 5 yıldızlı yazılı Google yorumları · Her gün yenilenir · Son güncelleme: ' +
       new Date(v.updatedAt).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
 
     var ok = $('[data-ok]'), geri = $('[data-geri]'), ileri = $('[data-ileri]');
