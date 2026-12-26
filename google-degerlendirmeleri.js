@@ -65,7 +65,7 @@
       '@media (max-width:900px){#pn-gy .gy-k{flex-basis:calc((100% - 32px)/3)}}',
       '@media (max-width:600px){#pn-gy{margin:40px 0 0;padding:32px 0 0}#pn-gy .gy-ust{flex-direction:column;align-items:flex-start;gap:10px}#pn-gy h2{font-size:20px}#pn-gy .gy-ust p{font-size:13px}',
       '#pn-gy .gy-tum{font-size:13px}#pn-gy .gy-puan{gap:7px}#pn-gy .gy-puan b{font-size:21px}#pn-gy .gy-yz{font-size:15px}#pn-gy .gy-say{font-size:12px}',
-      '#pn-gy .gy-ok{display:none}#pn-gy .gy-list{gap:12px;margin:0 -16px;padding:2px 16px 12px;scroll-padding:0 16px}#pn-gy .gy-k{flex-basis:84%;min-width:0;padding:16px}}',
+      '#pn-gy .gy-ok{display:none}#pn-gy .gy-list{gap:12px;margin:0 -12px;padding:2px 12px 12px;scroll-padding:0 12px}#pn-gy .gy-k{flex-basis:84%;min-width:0;padding:16px}}',
       '@media (max-width:370px){#pn-gy .gy-g{display:none}}',
       '@media (prefers-reduced-motion:reduce){#pn-gy .gy-sk{animation:none}}'
     ].join('');
